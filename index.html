@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260721-05-536556a"}');</script><script src="/_sdk/e358eac22bd01364.telemetry_sdk.js" integrity="sha512-KPxp3rw4K8Nu9ceWJc3gyM7srgaZxiFWOVbyu260EYzzAqdz10mfo5xyXrCx+wEKtGo77JbtmwXvFLbwrGzwvw=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Edukasi Hukum Mim Sukun</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .vh-full { min-height: calc(100 * min(var(--vh, 1vh), 1vh)); }
+    .arabic { font-family: 'Traditional Arabic', 'Scheherazade New', serif; font-size: 1.8rem; direction: rtl; }
+    @keyframes starPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+    @keyframes confetti { 0%{transform:translateY(-10px) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+    .confetti-piece { position:fixed; width:10px; height:10px; animation: confetti 2s ease-out forwards; }
+    @keyframes slideIn { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .slide-in { animation: slideIn 0.4s ease-out; }
+    .timer-bar { transition: width 1s linear; }
+    .drop-zone { min-height: 60px; transition: background 0.2s; }
+    .drop-zone.drag-over { background: rgba(34,197,94,0.2); border-style: solid; }
+    .player-active { box-shadow: 0 0 0 3px #059669; }
+  </style>
+  <script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" type="text/javascript" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="></script>
+  <script src="/_sdk/7831c9b82769a23f.resizing_sdk.js" type="text/javascript" integrity="sha512-8T/qhF3yB5dtqHof6yvY2492zFsme1nYV1+FuXfYvPz63uo2L30fnKiOabmH0Sl3qhplMLgxjytDR8IvycRwKQ=="></script>
+ </head>
+ <body data-template-id="__page-root" class="vh-full w-full overflow-x-hidden"><!-- HOME SCREEN -->
+  <div id="screen-home" class="vh-full flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+   <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-10 left-10 text-6xl">
+     ☪
+    </div>
+    <div class="absolute top-20 right-16 text-4xl">
+     ✦
+    </div>
+    <div class="absolute bottom-20 left-20 text-5xl">
+     ☆
+    </div>
+    <div class="absolute bottom-10 right-10 text-6xl">
+     🌙
+    </div>
+   </div>
+   <div class="relative z-10 max-w-md w-full"><img data-template-id="hero-image" class="canva-image w-40 h-40 mx-auto rounded-full object-cover shadow-lg mb-6 border-4 border-yellow-300" loading="lazy">
+    <h1 data-template-id="home-title" class="canva-text font-black mb-2"></h1>
+    <p data-template-id="home-subtitle" class="canva-text mb-8"></p>
+    <div class="space-y-3"><button data-template-id="btn-start" class="canva-button w-full py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform" onclick="showScreen('screen-material')"></button> <button data-template-id="btn-versus" class="canva-button w-full py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform" onclick="showScreen('screen-versus-setup')"></button> <button data-template-id="btn-howto" class="canva-button w-full py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform" onclick="showHowTo()"></button>
+    </div>
+   </div>
+  </div><!-- HOW TO PLAY MODAL -->
+  <div id="modal-howto" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+   <div class="bg-white rounded-2xl p-6 max-w-sm w-full max-h-[80vh] overflow-y-auto">
+    <h2 data-template-id="howto-title" class="canva-text font-bold text-center mb-4"></h2>
+    <ul class="space-y-2 text-sm text-gray-700">
+     <li>🎯 Jawab soal tentang Hukum Mim Sukun</li>
+     <li>⏱️ Setiap soal punya waktu 20 detik</li>
+     <li>✅ Jawaban benar = +10 poin</li>
+     <li>❤️ Kamu punya 3 nyawa</li>
+     <li>⭐ Raih bintang 3 dengan skor 90-100!</li>
+     <li>⚔️ Mode Versus: 2 pemain bergantian menjawab!</li>
+    </ul><button class="mt-4 w-full py-2 bg-emerald-600 text-white rounded-xl font-bold" onclick="document.getElementById('modal-howto').classList.add('hidden')">Mengerti!</button>
+   </div>
+  </div><!-- MATERIAL SCREEN -->
+  <div id="screen-material" class="vh-full flex flex-col items-center p-6 hidden overflow-y-auto">
+   <div class="max-w-lg w-full slide-in">
+    <h2 data-template-id="material-title" class="canva-text font-bold text-center mb-6"></h2>
+    <div class="space-y-4">
+     <div data-template-id="card-ikhfa" class="canva-card rounded-xl p-4 shadow">
+      <h3 data-template-id="ikhfa-title" class="canva-text font-bold mb-1"></h3>
+      <p data-template-id="ikhfa-desc" class="canva-text text-sm"></p>
+     </div>
+     <div data-template-id="card-idgham" class="canva-card rounded-xl p-4 shadow">
+      <h3 data-template-id="idgham-title" class="canva-text font-bold mb-1"></h3>
+      <p data-template-id="idgham-desc" class="canva-text text-sm"></p>
+     </div>
+     <div data-template-id="card-izhar" class="canva-card rounded-xl p-4 shadow">
+      <h3 data-template-id="izhar-title" class="canva-text font-bold mb-1"></h3>
+      <p data-template-id="izhar-desc" class="canva-text text-sm"></p>
+     </div>
+    </div><button data-template-id="btn-play" class="canva-button w-full mt-6 py-3 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform" onclick="startGame()"></button>
+   </div>
+  </div><!-- VERSUS SETUP SCREEN -->
+  <div id="screen-versus-setup" class="vh-full flex flex-col items-center justify-center p-6 hidden">
+   <div class="max-w-sm w-full slide-in">
+    <h2 data-template-id="versus-setup-title" class="canva-text font-bold text-center mb-6"></h2>
+    <form id="versus-form" class="space-y-4">
+     <div><label data-template-id="label-p1" class="canva-text block font-medium mb-1" for="input-p1"></label> <input id="input-p1" type="text" class="w-full border-2 border-emerald-300 rounded-xl px-4 py-3 font-medium focus:outline-none focus:border-emerald-500" placeholder="Pemain 1">
+     </div>
+     <div><label data-template-id="label-p2" class="canva-text block font-medium mb-1" for="input-p2"></label> <input id="input-p2" type="text" class="w-full border-2 border-blue-300 rounded-xl px-4 py-3 font-medium focus:outline-none focus:border-blue-500" placeholder="Pemain 2">
+     </div><button data-template-id="btn-start-versus" class="canva-button w-full py-3 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform" type="submit"></button>
+    </form><button data-template-id="btn-back-home" class="canva-button w-full mt-3 py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="showScreen('screen-home')"></button>
+   </div>
+  </div><!-- VERSUS GAME SCREEN -->
+  <div id="screen-versus" class="vh-full flex flex-col p-4 hidden">
+   <div class="flex items-center justify-between mb-3 gap-2">
+    <div id="vs-p1-card" class="flex-1 rounded-xl p-2 text-center bg-emerald-50 border-2 border-emerald-200">
+     <p id="vs-p1-name" class="font-bold text-emerald-700 text-sm truncate">P1</p>
+     <p id="vs-p1-score" class="font-black text-lg text-emerald-800">0</p>
+     <p id="vs-p1-lives" class="text-xs">❤️❤️❤️</p>
+    </div>
+    <div class="text-2xl font-black text-gray-400">
+     VS
+    </div>
+    <div id="vs-p2-card" class="flex-1 rounded-xl p-2 text-center bg-blue-50 border-2 border-blue-200">
+     <p id="vs-p2-name" class="font-bold text-blue-700 text-sm truncate">P2</p>
+     <p id="vs-p2-score" class="font-black text-lg text-blue-800">0</p>
+     <p id="vs-p2-lives" class="text-xs">❤️❤️❤️</p>
+    </div>
+   </div>
+   <div class="flex items-center gap-2 mb-2"><span class="text-sm font-bold" id="vs-turn-label">Giliran: P1</span>
+    <div class="flex-1 bg-gray-200 rounded-full h-3 overflow-hidden">
+     <div id="vs-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+    </div><span class="text-sm" id="vs-q-counter">1/10</span>
+   </div>
+   <div class="bg-gray-200 rounded-full h-2 mb-4 overflow-hidden">
+    <div id="vs-timer-bar" class="h-full bg-amber-400 timer-bar rounded-full" style="width:100%"></div>
+   </div>
+   <div id="vs-question-area" class="flex-1 flex flex-col items-center justify-center"></div>
+  </div><!-- VERSUS RESULTS -->
+  <div id="screen-versus-results" class="vh-full flex flex-col items-center justify-center p-6 text-center hidden">
+   <div class="max-w-sm w-full slide-in">
+    <div id="vs-winner-emoji" class="text-6xl mb-4">
+     🏆
+    </div>
+    <h2 data-template-id="versus-results-title" class="canva-text font-bold mb-2"></h2>
+    <p id="vs-winner-text" class="text-xl font-black text-emerald-700 mb-4"></p>
+    <div class="grid grid-cols-2 gap-3 mb-6">
+     <div class="bg-emerald-50 rounded-xl p-3 text-center">
+      <p id="vr-p1-name" class="font-bold text-emerald-700 text-sm">P1</p>
+      <p id="vr-p1-score" class="text-2xl font-black text-emerald-800">0</p>
+     </div>
+     <div class="bg-blue-50 rounded-xl p-3 text-center">
+      <p id="vr-p2-name" class="font-bold text-blue-700 text-sm">P2</p>
+      <p id="vr-p2-score" class="text-2xl font-black text-blue-800">0</p>
+     </div>
+    </div>
+    <div class="space-y-3"><button data-template-id="btn-vs-replay" class="canva-button w-full py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="startVersus()"></button> <button data-template-id="btn-vs-menu" class="canva-button w-full py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="showScreen('screen-home')"></button>
+    </div>
+   </div>
+  </div><!-- SOLO GAME SCREEN -->
+  <div id="screen-game" class="vh-full flex flex-col p-4 hidden">
+   <div class="flex items-center justify-between mb-2">
+    <div class="flex gap-1" id="lives">
+     ❤️❤️❤️
+    </div>
+    <div class="font-bold text-lg" id="score-display">
+     Skor: 0
+    </div>
+   </div>
+   <div class="flex items-center gap-2 mb-2"><span class="text-sm font-medium" id="level-label">Level 1</span>
+    <div class="flex-1 bg-gray-200 rounded-full h-3 overflow-hidden">
+     <div id="progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+    </div><span class="text-sm" id="q-counter">1/10</span>
+   </div>
+   <div class="bg-gray-200 rounded-full h-2 mb-4 overflow-hidden">
+    <div id="timer-bar" class="h-full bg-amber-400 timer-bar rounded-full" style="width:100%"></div>
+   </div>
+   <div id="question-area" class="flex-1 flex flex-col items-center justify-center"></div>
+  </div><!-- SOLO RESULTS SCREEN -->
+  <div id="screen-results" class="vh-full flex flex-col items-center justify-center p-6 text-center hidden">
+   <div class="max-w-sm w-full slide-in">
+    <div id="stars-display" class="text-5xl mb-4"></div>
+    <h2 data-template-id="results-title" class="canva-text font-bold mb-4"></h2>
+    <div class="bg-white/80 rounded-xl p-4 shadow space-y-2 mb-6 text-left">
+     <p id="result-score" class="font-medium"></p>
+     <p id="result-correct" class="text-emerald-600"></p>
+     <p id="result-wrong" class="text-red-500"></p>
+     <p id="result-percent" class="font-bold"></p>
+     <p id="result-grade" class="text-lg font-bold text-center mt-2"></p>
+    </div>
+    <div class="space-y-3"><button data-template-id="btn-replay" class="canva-button w-full py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="startGame()"></button> <button data-template-id="btn-menu" class="canva-button w-full py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="showScreen('screen-home')"></button>
+    </div>
+   </div>
+  </div>
+  <script src="/_sdk/25045d9a217df38c.editing_sdk.js" integrity="sha512-P8YtOp9+8xclRi4/Fv8cdNbmryoIvT0A/M6Eaz/llWBrptNsVI19w8SO7I6hRSR55YnKh3INPLkF54kPEXuB5A=="></script>
+  <script>
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq,dur,type='sine'){const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(0.3,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);}
+function playCorrect(){playTone(523,0.1);setTimeout(()=>playTone(659,0.1),100);setTimeout(()=>playTone(784,0.2),200);}
+function playWrong(){playTone(200,0.3,'sawtooth');}
+function showConfetti(){const colors=['#10b981','#f59e0b','#3b82f6','#ef4444','#8b5cf6'];for(let i=0;i<30;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.left=Math.random()*100+'%';el.style.top='-10px';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.borderRadius=Math.random()>0.5?'50%':'0';el.style.animationDelay=Math.random()*0.5+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),2500);}}
+
+// Question bank
+const IKHFA_EXAMPLES=['أَمْ بِهِ','تَرْمِيهِمْ بِحِجَارَةٍ','عَلَيْهِمْ بِوَكِيلٍ'];
+const IDGHAM_EXAMPLES=['لَكُمْ مَا','هُمْ مُهْتَدُونَ','لَهُمْ مَغْفِرَةٌ'];
+const IZHAR_EXAMPLES=['أَمْ خَلَقُوا','عَلَيْهِمْ صَلَوَاتٌ','هُمْ فِيهَا','كَمْ تَرَكُوا'];
+const HUKUM=['Ikhfa Syafawi','Idgham Mimi','Izhar Syafawi'];
+
+function generateQuestions(level){
+  const qs=[];
+  if(level===0){for(let i=0;i<10;i++){const type=i%3;const prompts=['Mim sukun bertemu huruf ب disebut?','Mim sukun bertemu huruf م disebut?','Mim sukun bertemu huruf selain ب dan م disebut?'];qs.push({type:'mc',question:prompts[type],answer:HUKUM[type],options:[...HUKUM]});}}
+  else if(level===1){const all=[...IKHFA_EXAMPLES.map(a=>({ayat:a,ans:0})),...IDGHAM_EXAMPLES.map(a=>({ayat:a,ans:1})),...IZHAR_EXAMPLES.map(a=>({ayat:a,ans:2}))];const shuffled=all.sort(()=>Math.random()-0.5).slice(0,10);shuffled.forEach(s=>qs.push({type:'mc',question:s.ayat,isArabic:true,answer:HUKUM[s.ans],options:[...HUKUM]}));}
+  else if(level===2){const items=[...IKHFA_EXAMPLES.map(a=>({text:a,cat:0})),...IDGHAM_EXAMPLES.map(a=>({text:a,cat:1})),...IZHAR_EXAMPLES.slice(0,3).map(a=>({text:a,cat:2}))].sort(()=>Math.random()-0.5).slice(0,10);items.forEach(it=>qs.push({type:'drag',question:it.text,answer:HUKUM[it.cat]}));}
+  else if(level===3){const statements=[{s:'Mim sukun bertemu ب disebut Ikhfa Syafawi',a:true},{s:'Mim sukun bertemu م disebut Ikhfa Syafawi',a:false},{s:'Mim sukun bertemu م disebut Idgham Mimi',a:true},{s:'Izhar Syafawi: mim sukun bertemu selain ب dan م',a:true},{s:'Ikhfa Syafawi dibaca jelas tanpa dengung',a:false},{s:'Idgham Mimi memiliki dengung 2 harakat',a:true},{s:'Mim sukun bertemu ت disebut Idgham Mimi',a:false},{s:'Izhar Syafawi dibaca jelas tanpa dengung',a:true},{s:'Ikhfa Syafawi memiliki dengung 2 harakat',a:true},{s:'Mim sukun bertemu ب disebut Izhar Syafawi',a:false}];statements.forEach(st=>qs.push({type:'tf',question:st.s,answer:st.a}));}
+  else{const l0=generateQuestions(0).slice(0,3);const l1=generateQuestions(1).slice(0,2);const l2=generateQuestions(2).slice(0,2);const l3=generateQuestions(3).slice(0,3);return[...l0,...l1,...l2,...l3].sort(()=>Math.random()-0.5);}
+  return qs;
+}
+
+function generateVersusQuestions(){
+  const all=[...IKHFA_EXAMPLES.map(a=>({ayat:a,ans:0})),...IDGHAM_EXAMPLES.map(a=>({ayat:a,ans:1})),...IZHAR_EXAMPLES.map(a=>({ayat:a,ans:2}))];
+  const qs=[];
+  // Mix of MC identify and TF
+  const shuffled=all.sort(()=>Math.random()-0.5);
+  for(let i=0;i<5;i++){
+    const s=shuffled[i%shuffled.length];
+    qs.push({type:'mc',question:s.ayat,isArabic:true,answer:HUKUM[s.ans],options:[...HUKUM]});
+  }
+  const tfs=[{s:'Mim sukun bertemu ب disebut Ikhfa Syafawi',a:true},{s:'Mim sukun bertemu م disebut Idgham Mimi',a:true},{s:'Izhar Syafawi dibaca jelas tanpa dengung',a:true},{s:'Ikhfa Syafawi dibaca jelas tanpa dengung',a:false},{s:'Mim sukun bertemu ت disebut Idgham Mimi',a:false}];
+  tfs.forEach(t=>qs.push({type:'tf',question:t.s,answer:t.a}));
+  return qs.sort(()=>Math.random()-0.5);
+}
+
+function showScreen(id){document.querySelectorAll('[id^="screen-"]').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function showHowTo(){if(audioCtx.state==='suspended')audioCtx.resume();document.getElementById('modal-howto').classList.remove('hidden');}
+
+// SOLO MODE
+let currentLevel=0,currentQ=0,score=0,lives=3,timer=null,timeLeft=20,questions=[];
+
+function startGame(){if(audioCtx.state==='suspended')audioCtx.resume();currentLevel=0;currentQ=0;score=0;lives=3;startLevel();}
+function startLevel(){questions=generateQuestions(currentLevel);currentQ=0;showScreen('screen-game');updateHUD();showQuestion();}
+function updateHUD(){document.getElementById('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);document.getElementById('score-display').textContent='Skor: '+score;document.getElementById('level-label').textContent='Level '+(currentLevel+1);document.getElementById('q-counter').textContent=(currentQ+1)+'/10';document.getElementById('progress-bar').style.width=(currentQ*10)+'%';}
+function startTimer(){timeLeft=20;const bar=document.getElementById('timer-bar');bar.style.width='100%';clearInterval(timer);timer=setInterval(()=>{timeLeft--;bar.style.width=(timeLeft/20*100)+'%';if(timeLeft<=0){clearInterval(timer);handleAnswer(null);}},1000);}
+
+function showQuestion(){
+  if(currentQ>=10||lives<=0){endLevel();return;}
+  updateHUD();startTimer();
+  const q=questions[currentQ];const area=document.getElementById('question-area');
+  if(q.type==='mc'){const opts=q.options.sort(()=>Math.random()-0.5);area.innerHTML=`<div class="w-full max-w-md text-center slide-in"><p class="mb-1 text-sm text-gray-500">Tentukan hukumnya:</p><p class="${q.isArabic?'arabic':'text-lg font-semibold'} mb-6">${q.question}</p><div class="space-y-3">${opts.map(o=>`<button class="w-full py-3 px-4 bg-white border-2 border-gray-200 rounded-xl font-medium hover:border-emerald-400 transition-colors" onclick="handleAnswer('${o}')">${o}</button>`).join('')}</div></div>`;}
+  else if(q.type==='drag'){area.innerHTML=`<div class="w-full max-w-md text-center slide-in"><p class="mb-1 text-sm text-gray-500">Pilih kategori yang benar:</p><p class="arabic mb-4">${q.question}</p><div class="grid grid-cols-3 gap-2">${HUKUM.map(h=>`<button class="drop-zone border-2 border-dashed border-gray-300 rounded-xl p-3 text-xs font-bold text-center hover:border-emerald-400" onclick="handleAnswer('${h}')">${h}</button>`).join('')}</div></div>`;}
+  else if(q.type==='tf'){area.innerHTML=`<div class="w-full max-w-md text-center slide-in"><p class="mb-1 text-sm text-gray-500">Benar atau Salah?</p><p class="text-lg font-semibold mb-6">${q.question}</p><div class="flex gap-4 justify-center"><button class="flex-1 py-3 bg-emerald-100 border-2 border-emerald-400 rounded-xl font-bold text-emerald-700 hover:bg-emerald-200" onclick="handleAnswer(true)">✅ Benar</button><button class="flex-1 py-3 bg-red-100 border-2 border-red-400 rounded-xl font-bold text-red-700 hover:bg-red-200" onclick="handleAnswer(false)">❌ Salah</button></div></div>`;}
+}
+
+function handleAnswer(ans){
+  clearInterval(timer);const q=questions[currentQ];const correct=ans===q.answer;
+  if(correct){score+=10;playCorrect();}else{lives--;playWrong();}
+  const area=document.getElementById('question-area');const fb=document.createElement('div');fb.className='absolute inset-0 flex items-center justify-center text-4xl font-black z-10';fb.textContent=correct?'✅':'❌';area.style.position='relative';area.appendChild(fb);
+  setTimeout(()=>{fb.remove();currentQ++;showQuestion();},600);
+}
+
+function endLevel(){clearInterval(timer);if(currentLevel<4&&lives>0){showConfetti();currentLevel++;setTimeout(()=>startLevel(),1500);}else{showResults();}}
+function showResults(){
+  showConfetti();showScreen('screen-results');
+  const total=(currentLevel)*10+currentQ;const correctCount=score/10;const wrongCount=total-correctCount;const pct=total>0?Math.round(score/total*100):0;
+  let stars='',grade='';if(pct>=90){stars='⭐⭐⭐';grade='🥇 Sangat Baik';}else if(pct>=70){stars='⭐⭐';grade='🥈 Baik';}else if(pct>=50){stars='⭐';grade='🥉 Cukup';}else{stars='😊';grade='Ayo Belajar Lagi!';}
+  document.getElementById('stars-display').textContent=stars;document.getElementById('result-score').textContent='Skor: '+score;document.getElementById('result-correct').textContent='✅ Benar: '+correctCount;document.getElementById('result-wrong').textContent='❌ Salah: '+wrongCount;document.getElementById('result-percent').textContent='Persentase: '+pct+'%';document.getElementById('result-grade').textContent=grade;
+}
+
+// VERSUS MODE
+let vsP1={name:'Pemain 1',score:0,lives:3};
+let vsP2={name:'Pemain 2',score:0,lives:3};
+let vsTurn=0; // 0=P1, 1=P2
+let vsQuestions=[];
+let vsCurrentQ=0;
+let vsTimer=null;
+
+document.getElementById('versus-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  const n1=document.getElementById('input-p1').value.trim()||'Pemain 1';
+  const n2=document.getElementById('input-p2').value.trim()||'Pemain 2';
+  vsP1.name=n1;vsP2.name=n2;
+  startVersus();
+});
+
+function startVersus(){
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  vsP1.score=0;vsP1.lives=3;vsP2.score=0;vsP2.lives=3;
+  vsTurn=0;vsCurrentQ=0;
+  vsQuestions=generateVersusQuestions();
+  showScreen('screen-versus');
+  updateVsHUD();
+  showVsQuestion();
+}
+
+function updateVsHUD(){
+  document.getElementById('vs-p1-name').textContent=vsP1.name;
+  document.getElementById('vs-p2-name').textContent=vsP2.name;
+  document.getElementById('vs-p1-score').textContent=vsP1.score;
+  document.getElementById('vs-p2-score').textContent=vsP2.score;
+  document.getElementById('vs-p1-lives').textContent='❤️'.repeat(vsP1.lives)+'🖤'.repeat(3-vsP1.lives);
+  document.getElementById('vs-p2-lives').textContent='❤️'.repeat(vsP2.lives)+'🖤'.repeat(3-vsP2.lives);
+  document.getElementById('vs-turn-label').textContent='Giliran: '+(vsTurn===0?vsP1.name:vsP2.name);
+  document.getElementById('vs-q-counter').textContent=(vsCurrentQ+1)+'/10';
+  document.getElementById('vs-progress-bar').style.width=(vsCurrentQ*10)+'%';
+  // Highlight active player
+  document.getElementById('vs-p1-card').classList.toggle('player-active',vsTurn===0);
+  document.getElementById('vs-p2-card').classList.toggle('player-active',vsTurn===1);
+}
+
+function startVsTimer(){
+  timeLeft=20;const bar=document.getElementById('vs-timer-bar');bar.style.width='100%';
+  clearInterval(vsTimer);
+  vsTimer=setInterval(()=>{timeLeft--;bar.style.width=(timeLeft/20*100)+'%';if(timeLeft<=0){clearInterval(vsTimer);handleVsAnswer(null);}},1000);
+}
+
+function showVsQuestion(){
+  if(vsCurrentQ>=10||vsP1.lives<=0||vsP2.lives<=0){endVersus();return;}
+  updateVsHUD();startVsTimer();
+  const q=vsQuestions[vsCurrentQ%vsQuestions.length];
+  const area=document.getElementById('vs-question-area');
+  if(q.type==='mc'){const opts=q.options.sort(()=>Math.random()-0.5);area.innerHTML=`<div class="w-full max-w-md text-center slide-in"><p class="mb-1 text-sm text-gray-500">Tentukan hukumnya:</p><p class="${q.isArabic?'arabic':'text-lg font-semibold'} mb-6">${q.question}</p><div class="space-y-3">${opts.map(o=>`<button class="w-full py-3 px-4 bg-white border-2 border-gray-200 rounded-xl font-medium hover:border-emerald-400 transition-colors" onclick="handleVsAnswer('${o}')">${o}</button>`).join('')}</div></div>`;}
+  else if(q.type==='tf'){area.innerHTML=`<div class="w-full max-w-md text-center slide-in"><p class="mb-1 text-sm text-gray-500">Benar atau Salah?</p><p class="text-lg font-semibold mb-6">${q.question}</p><div class="flex gap-4 justify-center"><button class="flex-1 py-3 bg-emerald-100 border-2 border-emerald-400 rounded-xl font-bold text-emerald-700 hover:bg-emerald-200" onclick="handleVsAnswer(true)">✅ Benar</button><button class="flex-1 py-3 bg-red-100 border-2 border-red-400 rounded-xl font-bold text-red-700 hover:bg-red-200" onclick="handleVsAnswer(false)">❌ Salah</button></div></div>`;}
+}
+
+function handleVsAnswer(ans){
+  clearInterval(vsTimer);
+  const q=vsQuestions[vsCurrentQ%vsQuestions.length];
+  const correct=ans===q.answer;
+  const player=vsTurn===0?vsP1:vsP2;
+  if(correct){player.score+=10;playCorrect();}else{player.lives--;playWrong();}
+  const area=document.getElementById('vs-question-area');const fb=document.createElement('div');fb.className='absolute inset-0 flex items-center justify-center text-4xl font-black z-10';fb.textContent=correct?'✅':'❌';area.style.position='relative';area.appendChild(fb);
+  setTimeout(()=>{fb.remove();vsTurn=vsTurn===0?1:0;vsCurrentQ++;showVsQuestion();},600);
+}
+
+function endVersus(){
+  clearInterval(vsTimer);showConfetti();showScreen('screen-versus-results');
+  document.getElementById('vr-p1-name').textContent=vsP1.name;
+  document.getElementById('vr-p2-name').textContent=vsP2.name;
+  document.getElementById('vr-p1-score').textContent=vsP1.score;
+  document.getElementById('vr-p2-score').textContent=vsP2.score;
+  let winner='';
+  if(vsP1.score>vsP2.score) winner=vsP1.name+' Menang! 🎉';
+  else if(vsP2.score>vsP1.score) winner=vsP2.name+' Menang! 🎉';
+  else winner='Seri! 🤝';
+  document.getElementById('vs-winner-text').textContent=winner;
+  document.getElementById('vs-winner-emoji').textContent=vsP1.score===vsP2.score?'🤝':'🏆';
+}
+
+lucide.createIcons();
+</script>
+ </body>
+</html>
